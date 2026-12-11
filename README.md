@@ -1,2 +1,0 @@
-# smena
-smena
