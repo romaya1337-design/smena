@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eef3ff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Мои смены"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>Мои смены</title>
+<style>
+:root{color-scheme:light;--ink:#17243a;--muted:#758198;--blue:#2875f0;--line:rgba(255,255,255,.72);--glass:rgba(255,255,255,.62);--shadow:0 12px 34px rgba(48,75,130,.10)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#dceaff 0,transparent 42%),radial-gradient(ellipse at 95% 22%,#e8e1ff 0,transparent 35%),linear-gradient(145deg,#f4f7ff,#edf2fb 55%,#f8f9ff);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:680px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 4px 16px}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}.top h1{font-size:30px;letter-spacing:-.04em;margin:3px 0 0;font-weight:760}.iconbtn{width:42px;height:42px;border:1px solid #ffffffb8;border-radius:15px;background:#ffffff8a;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);font-size:19px;color:#40516f;box-shadow:0 5px 16px #5975a21a}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow);backdrop-filter:blur(24px) saturate(1.45);-webkit-backdrop-filter:blur(24px) saturate(1.45);padding:18px;margin:12px 0}
+.hero{background:linear-gradient(135deg,rgba(49,121,245,.94),rgba(99,111,240,.88));color:white;border:1px solid #ffffff80;box-shadow:0 18px 38px #4776d533;position:relative;overflow:hidden;padding:22px}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff35;border-radius:50%;right:-75px;top:-100px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 55px #ffffff0a}.hero .eyebrow{color:#e4edff}.hero h2{font-size:26px;letter-spacing:-.035em;margin:7px 0 5px}.hero p{margin:0;color:#e8efff;font-size:13px}.heroBottom{display:flex;align-items:end;justify-content:space-between;margin-top:22px;gap:12px}.bigtime{font-size:34px;font-weight:750;letter-spacing:-.05em}.pill{font-size:12px;font-weight:700;background:#ffffff27;border:1px solid #ffffff55;padding:8px 11px;border-radius:99px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{padding:13px 10px;border-radius:18px;background:#ffffff70;border:1px solid #ffffffa6}.stat b{font-size:20px;display:block;letter-spacing:-.04em}.stat span{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+h2.section{font-size:18px;margin:0 0 14px;letter-spacing:-.025em}.rowhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.day{padding:11px 5px 10px;text-align:center;border-radius:16px;background:#ffffff78;border:1px solid #ffffffb5;min-width:0}.day .dow{font-size:10px;color:var(--muted);text-transform:uppercase}.day b{display:block;font-size:17px;margin:5px 0}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#8b96aa}.day.work .dot{background:#3180f5}.day.night .dot{background:#7668e9}.day.off .dot{background:#35a77d}.day.today{outline:2px solid #4b83ef;background:#fff}
+.legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:12px}.legend span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}.legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}label{font-size:12px;color:var(--muted);display:block}input,select,textarea{width:100%;margin-top:5px;border:1px solid #dfe7f5;border-radius:13px;padding:12px;font:inherit;background:#ffffffb8;color:var(--ink);min-width:0;outline:none}input:focus,select:focus,textarea:focus{border-color:#76a4f5;box-shadow:0 0 0 3px #4c8bf21b}.wide{grid-column:1/-1}
+button{border:0;border-radius:14px;padding:12px 15px;font:650 14px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}.primary{background:linear-gradient(135deg,#347ff3,#536be9);color:white;width:100%;margin-top:13px;box-shadow:0 7px 16px #4477e52e}.secondary{background:#e8efff;color:#2865cb}.danger{background:#fff0f1;color:#c34d5d}.shift{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid #dce5f1a8;align-items:center}.shift:first-child{border-top:0}.shift strong{display:block;font-size:14px}.shift small{font-size:12px;color:var(--muted)}.tag{font-size:11px;padding:6px 9px;border-radius:99px;background:#e8f1ff;color:#326ed0;white-space:nowrap}.actions{display:flex;gap:6px;margin-top:7px}.actions button{font-size:11px;padding:7px 10px}.empty{text-align:center;color:var(--muted);padding:20px 4px;font-size:13px}.foot{text-align:center;color:#8a95a8;font-size:11px;padding:15px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.toolbar h2{margin:0}.toolbar input{width:auto;margin:0;padding:8px}.install{display:none}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.calendar-head h2{margin:0;font-size:19px;letter-spacing:-.03em;text-transform:capitalize}
+.month-nav{display:flex;gap:7px}.month-nav button{padding:8px 12px;background:#ffffffa8;color:#40516f;border:1px solid #ffffffc9}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calendar-weekday{text-align:center;font-size:10px;color:var(--muted);font-weight:700;padding:4px 0}
+.cal-day{min-height:54px;border:1px solid #ffffffbd;border-radius:13px;background:#ffffff75;color:var(--ink);padding:7px 2px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-weight:650}
+.cal-day .num{font-size:14px}.cal-day .mark{width:7px;height:7px;border-radius:50%;background:#aab3c2}
+.cal-day.day-shift{background:#e5efff;border-color:#c4d9ff}.cal-day.day-shift .mark{background:#3180f5}
+.cal-day.night-shift{background:#eeeaff;border-color:#d6ceff}.cal-day.night-shift .mark{background:#7668e9}
+.cal-day.off-shift{background:#e4f6ee;border-color:#c9ebda}.cal-day.off-shift .mark{background:#35a77d}
+.cal-day.outside{opacity:.28}.cal-day.selected{outline:2px solid #3e7df0;outline-offset:1px}
+.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:13px}
+.calendar-legend span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.calendar-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+@media(max-width:390px){.cal-day{min-height:47px;border-radius:11px}.calendar-grid{gap:4px}}
+@media(max-width:390px){.top h1{font-size:27px}.glass{padding:15px}.stat{padding:10px 7px}.stat b{font-size:18px}.week{gap:5px}.day{padding:9px 2px}.bigtime{font-size:30px}}
+
+.day.work{background:#ffe9bf;border-color:#f2b54a}.day.work .dot{background:#f08c00}
+.day.night{background:#3b3f8f;border-color:#2b2f73;color:#fff}.day.night .dow,.day.night .tiny{color:#d5d8ff}.day.night .dot{background:#fff}
+.day.off{background:#dff5ea;border-color:#b9e3cf}.day.off .dot{background:#35a77d}
+.day.today{outline:2px solid #17243a;outline-offset:1px}
+.cal-day.day-shift{background:#ffe9bf;border-color:#f2b54a}.cal-day.day-shift .mark{background:#f08c00}
+.cal-day.night-shift{background:#3b3f8f;border-color:#2b2f73;color:#fff}.cal-day.night-shift .mark{background:#fff}
+.cal-day.off-shift{background:#dff5ea;border-color:#b9e3cf}.cal-day.off-shift .mark{background:#35a77d}
+.cal-day.today-cell .num{text-decoration:underline}
+.adjrow{display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1fr;gap:6px;align-items:center;margin-top:8px}.adjrow button{padding:11px 2px;font-size:13px}.adjval{text-align:center;font-weight:750;font-size:13px;line-height:1.2}
+.cal-day .adj{font-size:9px;font-weight:750;line-height:1;color:#c34d5d}.cal-day.night-shift .adj{color:#ffd0d6}.cal-day .adj.plus{color:#1f8a5f}.cal-day.night-shift .adj.plus{color:#b8f5d8}
+</style></head><body><main>
+<header class="top"><div><div class="eyebrow">Твой личный график</div><h1>Мои смены</h1></div><div style="display:flex;gap:7px"><button class="secondary" id="openCalendar">Календарь</button></div></header>
+<section class="glass" style="padding:13px 16px;margin-top:8px">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <div><div class="tiny">Текущая ставка за час</div><strong id="rateDisplay" style="font-size:20px">Не задана</strong></div>
+  <button class="secondary" id="editRate">Изменить ставку</button>
+ </div>
+ <div id="rateEditor" style="display:none;margin-top:12px">
+  <label>Ставка, ₽/час<input id="rateInput" type="number" min="0" step="1" placeholder="Например, 350"></label>
+  <div style="display:flex;gap:8px;margin-top:9px"><button class="primary" id="saveRate">Сохранить ставку</button><button class="secondary" id="cancelRate">Отмена</button></div>
+ </div>
+</section>
+
+<section class="glass hero"><div class="eyebrow" id="heroLabel">ЗАВТРА · 12 ДЕКАБРЯ</div><h2 id="heroTitle">Первая дневная</h2><p id="heroDesc">12 часов работы · впереди 2 дневные смены</p><div class="heroBottom"><div><div class="eyebrow">Время смены</div><div class="bigtime" id="heroTime">08:00–20:00</div></div><div class="pill" id="heroBadge">ДНЕВНАЯ</div></div></section>
+<section class="glass stats"><div class="stat"><b id="monthHours">0 ч</b><span>Часов отработано</span></div><div class="stat"><b id="monthCount">0</b><span>Смен отработано</span></div><div class="stat"><b id="monthPay">0 ₽</b><span>Начислено</span></div></section>
+<section class="glass" id="weekSection" style="cursor:pointer"><div class="rowhead"><h2 class="section" style="margin:0">Текущая неделя</h2><span class="tiny" id="cycleHint">Нажми, чтобы открыть календарь ▾</span></div><div class="week" id="week"></div><div class="legend"><span><i style="background:#f08c00"></i>День</span><span><i style="background:#3b3f8f"></i>Ночь</span><span><i style="background:#35a77d"></i>Выходной</span></div></section>
+<section class="glass" id="calendarSection" style="display:none"><div class="calendar-head"><h2 id="calendarTitle">Декабрь 2026</h2><div class="month-nav"><button id="prevMonth" aria-label="Предыдущий месяц">‹</button><button id="nextMonth" aria-label="Следующий месяц">›</button></div></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-legend"><span><i style="background:#f08c00"></i>Дневная смена</span><span><i style="background:#3b3f8f"></i>Ночная смена</span><span><i style="background:#35a77d"></i>Выходной</span></div>
+<div id="dayPanel" style="display:none;margin-top:14px;padding:14px;border-radius:18px;background:#ffffff80;border:1px solid #ffffffb8">
+ <div class="rowhead" style="margin-bottom:4px"><strong id="dpTitle"></strong><span class="tag" id="dpType"></span></div>
+ <div class="tiny" id="dpPlan"></div>
+ <div id="dpControls">
+  <div class="tiny" style="margin-top:12px">Корректировка часов (ушёл раньше / задержался)</div>
+  <div class="adjrow"><button class="secondary" data-d="-60">−1 ч</button><button class="secondary" data-d="-30">−30 м</button><div class="adjval" id="dpAdj">Без изменений</div><button class="secondary" data-d="30">+30 м</button><button class="secondary" data-d="60">+1 ч</button></div>
+  <div class="tiny" id="dpResult" style="margin-top:10px"></div>
+  <button class="danger" id="dpReset" style="width:100%;margin-top:10px">Сбросить корректировку</button>
+ </div>
+</div>
+</section>
+<div class="foot">Смены и настройки сохраняются на этом устройстве · Расчёт до налогов</div>
+</main><script>
+const $=id=>document.getElementById(id),today=new Date(),iso=d=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+let cfg=JSON.parse(localStorage.getItem('myShiftCfg')||'{}');
+const S={dayStart:cfg.dayStart||'08:00',dayEnd:cfg.dayEnd||'20:00',nightStart:cfg.nightStart||'20:00',nightEnd:cfg.nightEnd||'08:00',anchorDate:cfg.anchorDate||'2026-12-12'};
+let adj=JSON.parse(localStorage.getItem('myShiftAdj')||'{}');
+let calendarCursor=new Date(today.getFullYear(),today.getMonth(),1),selectedCalendarDate='';
+let currentRate=Number(cfg.rate??localStorage.getItem('myHourlyRate')??0);
+function schedule(date){let a=new Date(S.anchorDate+'T12:00:00'),d=new Date(date+'T12:00:00');let diff=Math.round((d-a)/86400000),n=((diff%8)+8)%8;return n<2?'day':n===2||n>=5?'off':'night'}
+function scheduleInfo(date){let k=schedule(date);return k==='day'?{type:'Дневная смена',start:S.dayStart,end:S.dayEnd,label:'ДНЕВНАЯ',title:'Дневная смена'}:k==='night'?{type:'Ночная смена',start:S.nightStart,end:S.nightEnd,label:'НОЧНАЯ',title:'Ночная смена'}:{type:'Выходной',start:'',end:'',label:'ОТДЫХ',title:'Выходной день'}}
+function duration(start,end,br=0){if(!start||!end)return 0;let [a,b]=[start.split(':').map(Number),end.split(':').map(Number)];let m=b[0]*60+b[1]-a[0]*60-a[1];if(m<0)m+=1440;return Math.max(0,m-(+br||0))/60}
+function effDur(ds,i){return Math.max(0,duration(i.start,i.end,0)+(adj[ds]||0)/60)}
+function fmtH(min){const a=Math.abs(min)/60;return (Number.isInteger(a)?String(a):a.toFixed(1).replace('.',','))+' ч'}
+function money(n){return new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n)}
+
+function renderCalendar(){
+ const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),todayIso=iso(today);
+ $('calendarTitle').textContent=new Date(y,m,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+ const first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ const total=Math.ceil((offset+days)/7)*7;
+ const names=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+ let out=names.map(n=>`<div class="calendar-weekday">${n}</div>`).join('');
+ for(let i=0;i<total;i++){
+   const date=new Date(y,m,1-offset+i),ds=iso(date),k=schedule(ds);
+   const cls=k==='day'?'day-shift':k==='night'?'night-shift':'off-shift';
+   const outside=date.getMonth()!==m?'outside':'';
+   const selected=ds===selectedCalendarDate?'selected':'';
+   const isToday=ds===todayIso?'today-cell':'';
+   out+=`<button class="cal-day ${cls} ${outside} ${selected} ${isToday}" data-date="${ds}" aria-label="${ds}: ${k==='day'?'дневная смена':k==='night'?'ночная смена':'выходной'}"><span class="num">${date.getDate()}</span><i class="mark"></i>${adj[ds]&&k!=='off'?`<span class="adj ${adj[ds]>0?'plus':''}">${adj[ds]>0?'+':'−'}${fmtH(adj[ds]).replace(' ч','ч')}</span>`:''}</button>`;
+ }
+ $('calendarGrid').innerHTML=out;
+ $('calendarGrid').querySelectorAll('[data-date]').forEach(btn=>btn.addEventListener('click',()=>{selectedCalendarDate=btn.dataset.date;renderCalendar()}));
+ renderDayPanel();
+}
+function renderDayPanel(){
+ const p=$('dayPanel');if(!selectedCalendarDate){p.style.display='none';return}
+ p.style.display='block';const ds=selectedCalendarDate,i=scheduleInfo(ds),a=adj[ds]||0;
+ $('dpTitle').textContent=new Date(ds+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+ $('dpType').textContent=i.label;
+ if(!i.start){$('dpPlan').textContent='Выходной — корректировать нечего';$('dpControls').style.display='none';return}
+ $('dpControls').style.display='block';
+ const plan=duration(i.start,i.end,0);
+ $('dpPlan').textContent='План: '+i.start+'–'+i.end+' · '+fmtH(plan*60);
+ $('dpAdj').textContent=a<0?'Ушёл раньше на '+fmtH(a):a>0?'Задержался на '+fmtH(a):'Без изменений';
+ const eff=effDur(ds,i),r=Number(currentRate)||0;
+ $('dpResult').textContent='Отработано: '+fmtH(eff*60)+(r?' · '+money(eff*r):'');
+}
+function changeAdj(d){const ds=selectedCalendarDate;if(!ds)return;const i=scheduleInfo(ds);if(!i.start)return;const plan=duration(i.start,i.end,0)*60;let v=(adj[ds]||0)+d;v=Math.max(-plan,Math.min(720,v));if(v===0)delete adj[ds];else adj[ds]=v;localStorage.setItem('myShiftAdj',JSON.stringify(adj));renderCalendar();render()}
+document.querySelectorAll('#dpControls [data-d]').forEach(b=>b.onclick=()=>changeAdj(Number(b.dataset.d)));
+$('dpReset').onclick=()=>{const ds=selectedCalendarDate;if(!ds)return;delete adj[ds];localStorage.setItem('myShiftAdj',JSON.stringify(adj));renderCalendar();render()};
+
+function render(){
+ let base=iso(today),next=new Date(today);next.setDate(next.getDate()+1);let inf=scheduleInfo(iso(next));
+ $('heroLabel').textContent='ЗАВТРА · '+next.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}).toUpperCase();
+ $('heroTitle').textContent=inf.title;
+ $('heroDesc').textContent=inf.type==='Выходной'?'День отдыха':'12 часов работы · по твоему графику';
+ $('heroTime').textContent=inf.start?inf.start+'–'+inf.end:'ОТДЫХ';
+ $('heroBadge').textContent=inf.label;
+ let mon=new Date(today);mon.setDate(mon.getDate()-((today.getDay()+6)%7));
+ let w='';for(let i=0;i<7;i++){let d=new Date(mon);d.setDate(mon.getDate()+i);let ds=iso(d),k=schedule(ds),cls=k==='day'?'work':k==='night'?'night':'off',name=k==='day'?'День':k==='night'?'Ночь':'Отдых';w+=`<div class="day ${cls} ${ds===base?'today':''}"><div class="dow">${d.toLocaleDateString('ru-RU',{weekday:'short'})}</div><b>${d.getDate()}</b><span class="dot"></span><div class="tiny">${name}</div></div>`}
+ $('week').innerHTML=w;
+ let y=today.getFullYear(),mo=today.getMonth(),dim=new Date(y,mo+1,0).getDate(),h=0,c=0,now=Date.now();
+ for(let d=1;d<=dim;d++){let ds=iso(new Date(y,mo,d)),i=scheduleInfo(ds);if(!i.start)continue;let st=new Date(ds+'T'+i.start+':00').getTime(),dur=effDur(ds,i);if(st+dur*3600000<=now&&dur>0){h+=dur;c++}}
+ $('monthHours').textContent=h.toFixed(1)+' ч';$('monthCount').textContent=c;$('monthPay').textContent=money(h*(Number(currentRate)||0));
+}
+
+function refreshRateUI(){
+ $('rateDisplay').textContent=currentRate>0?money(currentRate)+' / час':'Не задана';
+ $('rateInput').value=currentRate>0?String(currentRate):'';
+ $('rateEditor').style.display='none';
+}
+$('editRate').onclick=()=>{$('rateInput').value=currentRate>0?String(currentRate):'';$('rateEditor').style.display='block';$('rateInput').focus()};
+$('saveRate').onclick=()=>{
+ const v=Number($('rateInput').value);
+ if(!Number.isFinite(v)||v<=0){$('rateInput').focus();return}
+ currentRate=v;cfg.rate=v;
+ localStorage.setItem('myShiftCfg',JSON.stringify(cfg));
+ localStorage.setItem('myHourlyRate',String(v));
+ refreshRateUI();render();
+};
+$('cancelRate').onclick=refreshRateUI;
+refreshRateUI();
+if(!(currentRate>0))$('rateEditor').style.display='block';
+
+function toggleCal(){
+ const s=$('calendarSection'),open=s.style.display==='none';
+ s.style.display=open?'block':'none';
+ $('cycleHint').textContent=open?'Нажми, чтобы скрыть календарь ▴':'Нажми, чтобы открыть календарь ▾';
+ if(open){calendarCursor=new Date(today.getFullYear(),today.getMonth(),1);renderCalendar();s.scrollIntoView({behavior:'smooth',block:'start'})}
+}
+$('weekSection').onclick=toggleCal;
+$('openCalendar').onclick=toggleCal;
+$('prevMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar()};
+$('nextMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderCalendar()};
+render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script></body></html>
